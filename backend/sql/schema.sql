@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS products (
   image_url VARCHAR(1000),
   images JSON,
   features JSON,
+  colors JSON,
+  sizes JSON,
+  specifications JSON,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

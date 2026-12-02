@@ -28,7 +28,10 @@ async function setup() {
             "ALTER TABLE products ADD COLUMN IF NOT EXISTS original_price DECIMAL(10,2) DEFAULT NULL",
             "ALTER TABLE products ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT TRUE",
             "ALTER TABLE products ADD COLUMN IF NOT EXISTS images JSON",
-            "ALTER TABLE products ADD COLUMN IF NOT EXISTS features JSON"
+            "ALTER TABLE products ADD COLUMN IF NOT EXISTS features JSON",
+            "ALTER TABLE products ADD COLUMN IF NOT EXISTS colors JSON",
+            "ALTER TABLE products ADD COLUMN IF NOT EXISTS sizes JSON",
+            "ALTER TABLE products ADD COLUMN IF NOT EXISTS specifications JSON"
         ];
         for (const q of alterQueries) {
             try {
