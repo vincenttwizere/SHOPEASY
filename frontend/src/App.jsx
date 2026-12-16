@@ -28,7 +28,7 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 
 function HomePage() {
   return (
-    <div>
+    <main className="home-page">
       <div className="passage" aria-label="Free shipping on orders over $50 | Same-day delivery available">
         <div className="passage-track">
           <span>Free shipping on orders over $50 | Same-day delivery available</span>
@@ -36,27 +36,31 @@ function HomePage() {
         </div>
       </div>
       <Discover />
-      <p className="passage2">Why Choose Us</p>
+      <section aria-labelledby="home-benefits-title">
+        <h2 className="passage2 home-section-title" id="home-benefits-title">Why Choose Us</h2>
 
-      <div className="cards-flex">
-        <Card title="Free Shipping" description="Free delivery on orders over $50. Fast and reliable shipping nationwide." icon="shipping" />
-        <Card title="Easy Returns" description="30-day return policy. No questions asked for easy hassle-free returns." icon="returns" />
-        <Card title="Secure Payment" description="Secure payment processing with SSL encryption and fraud protection." icon="payment" />
-        <Card title="Quality Guaranteed" description="All products are quality checked and come with manufacturer warranty." icon="quality" />
-      </div>
+        <div className="cards-flex home-benefits-grid">
+          <Card title="Free Shipping" description="Free delivery on orders over $50. Fast and reliable shipping nationwide." icon="shipping" />
+          <Card title="Easy Returns" description="30-day return policy. No questions asked for easy hassle-free returns." icon="returns" />
+          <Card title="Secure Payment" description="Secure payment processing with SSL encryption and fraud protection." icon="payment" />
+          <Card title="Quality Guaranteed" description="All products are quality checked and come with manufacturer warranty." icon="quality" />
+        </div>
+      </section>
 
-      <p className="passage2">Shop by Category</p>
+      <section aria-labelledby="home-category-title">
+        <h2 className="passage2 home-section-title" id="home-category-title">Shop by Category</h2>
 
-      <div className="cards-flex">
-        <Card title="Electronics" description="Smart Phone, Laptop, and Accessories." icon="Electronics" />
-        <Card title="Fashion" description="Clothing, shoes, and accessories for all seasons." icon="Fashion" />
-        <Card title="Home & Kitchen" description="Everything you need to make your home comfortable." icon="Home & Kitchen" />
-        <Card title="Beauty & Health" description="Skincare, makeup, and health products for everyone." icon="Beauty & Health" />
-      </div>
+        <div className="cards-flex home-category-grid">
+          <Card title="Electronics" description="Smart Phone, Laptop, and Accessories." icon="Electronics" />
+          <Card title="Fashion" description="Clothing, shoes, and accessories for all seasons." icon="Fashion" />
+          <Card title="Home & Kitchen" description="Everything you need to make your home comfortable." icon="Home & Kitchen" />
+          <Card title="Beauty & Health" description="Skincare, makeup, and health products for everyone." icon="Beauty & Health" />
+        </div>
+      </section>
 
       <Products />
       <Categories />
-    </div>
+    </main>
   );
 }
 

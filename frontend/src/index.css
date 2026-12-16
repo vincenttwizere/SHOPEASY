@@ -5702,3 +5702,317 @@ tbody td {
   padding: 60px;
   color: #64748b;
 }
+
+/* Home page design tokens and responsive layout */
+.home-page {
+  --home-brand: #ff6600;
+  --home-action: #a63d00;
+  --home-action-hover: #873200;
+  --home-surface: #ffffff;
+  --home-surface-soft: #fff8f3;
+  --home-tint: #fff1e8;
+  --home-text: #1f2937;
+  --home-muted: #596579;
+  --home-border: #d7dee5;
+  color: var(--home-text);
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+
+.home-page .passage {
+  background: var(--home-action);
+  padding: 12px 0;
+}
+
+.home-page .discover {
+  position: relative;
+  width: min(1200px, calc(100% - 32px));
+  min-height: 300px;
+  margin: clamp(24px, 5vw, 56px) auto;
+  padding: clamp(32px, 6vw, 72px);
+  align-items: flex-start;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #c94e00, var(--home-action));
+  box-shadow: 0 18px 44px rgba(111, 47, 13, 0.18);
+  text-align: left;
+}
+
+.home-page .discover h2 {
+  max-width: 16ch;
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.home-page .discover p {
+  max-width: 54ch;
+  margin-bottom: 24px;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.home-page .discover-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-page .discover .btn,
+.home-page .discover .btn2 {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+.home-page .discover .btn {
+  background: var(--home-surface);
+  color: var(--home-action);
+}
+
+.home-page .discover .btn:hover {
+  background: var(--home-tint);
+}
+
+.home-page .discover .btn2 {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+
+.home-page .discover .btn2:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home-page .home-section-title {
+  margin: clamp(36px, 6vw, 64px) 16px 24px;
+  padding: 0;
+  color: var(--home-text);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.home-page .home-section-title::after {
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: var(--home-brand);
+  content: "";
+}
+
+.home-page .cards-flex {
+  display: grid;
+  width: min(1200px, calc(100% - 32px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.home-page .card {
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 24px 20px;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  background: var(--home-surface);
+  box-shadow: 0 4px 16px rgba(31, 41, 55, 0.05);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.home-page .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(31, 41, 55, 0.1);
+}
+
+.home-page .card-icon {
+  flex: 0 0 auto;
+  margin-bottom: 16px;
+  background: var(--home-tint);
+  color: var(--home-action);
+  box-shadow: none;
+}
+
+.home-page .card-title {
+  color: var(--home-action);
+  line-height: 1.35;
+}
+
+.home-page .card-description {
+  color: var(--home-muted);
+}
+
+.home-page .card-button {
+  min-height: 44px;
+  border: 1px solid var(--home-action);
+  background: var(--home-action);
+  color: #fff;
+}
+
+.home-page .card-button:hover {
+  background: var(--home-action-hover);
+  color: #fff;
+}
+
+.home-page .products-page,
+.home-page .categories-page {
+  width: min(1280px, calc(100% - 32px));
+  min-height: 0;
+  margin: 48px auto 0;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--home-border);
+  border-radius: 20px;
+  background: var(--home-surface-soft);
+  font-family: inherit;
+}
+
+.home-page .products-header h1,
+.home-page .categories-header h1 {
+  color: var(--home-action);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.home-page .products-header p,
+.home-page .categories-header p {
+  color: var(--home-muted);
+  line-height: 1.6;
+}
+
+.home-page .products-filters select {
+  min-height: 44px;
+  border-color: var(--home-border);
+  border-radius: 8px;
+  background: var(--home-surface);
+  color: var(--home-text);
+}
+
+.home-page .products-filters select:focus-visible,
+.home-page button:focus-visible,
+.home-page a:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
+
+.home-page .products-grid,
+.home-page .categories-grid {
+  gap: 20px;
+}
+
+.home-page .product-card,
+.home-page .category-card {
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(31, 41, 55, 0.06);
+}
+
+.home-page .product-card:hover,
+.home-page .category-card:hover {
+  box-shadow: 0 12px 28px rgba(31, 41, 55, 0.12);
+}
+
+.home-page .category-info h3 {
+  color: var(--home-action);
+}
+
+.home-page .category-info p {
+  color: var(--home-muted);
+  line-height: 1.6;
+}
+
+.home-page .category-btn {
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--home-action);
+  font-weight: 600;
+}
+
+.home-page .category-btn:hover {
+  background: var(--home-action-hover);
+}
+
+@media (max-width: 900px) {
+  .home-page .cards-flex {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .home-page .discover {
+    width: calc(100% - 32px);
+    min-height: 0;
+    margin: 24px auto 36px;
+    padding: 32px 24px;
+    border-radius: 18px;
+  }
+
+  .home-page .discover-buttons {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-page .discover .btn,
+  .home-page .discover .btn2 {
+    width: 100%;
+  }
+
+  .home-page .home-section-title {
+    margin: 36px 16px 20px;
+  }
+
+  .home-page .home-benefits-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page .home-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-page .card {
+    padding: 20px 16px;
+  }
+
+  .home-page .home-category-grid .card-title {
+    font-size: 16px;
+  }
+
+  .home-page .home-category-grid .card-description {
+    font-size: 13px;
+  }
+
+  .home-page .products-page,
+  .home-page .categories-page {
+    width: calc(100% - 32px);
+    margin-top: 36px;
+    padding: 24px 16px;
+    border-radius: 16px;
+  }
+
+  .home-page .products-filters {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .home-page .products-filters select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .card,
+  .home-page .product-card,
+  .home-page .category-card {
+    transition: none;
+  }
+}
