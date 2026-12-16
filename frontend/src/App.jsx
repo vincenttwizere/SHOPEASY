@@ -29,7 +29,12 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 function HomePage() {
   return (
     <div>
-      <p className="passage">Free shipping on orders over $50 | Same-day delivery available</p>
+      <div className="passage" aria-label="Free shipping on orders over $50 | Same-day delivery available">
+        <div className="passage-track">
+          <span>Free shipping on orders over $50 | Same-day delivery available</span>
+          <span aria-hidden="true">Free shipping on orders over $50 | Same-day delivery available</span>
+        </div>
+      </div>
       <Discover />
       <p className="passage2">Why Choose Us</p>
 

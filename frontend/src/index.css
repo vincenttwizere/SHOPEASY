@@ -440,8 +440,37 @@
 .passage {
   background-color: rgb(228, 141, 83);
   color: white;
-  padding: 16px 8px;
+  overflow: hidden;
+  padding: 16px 0;
+  white-space: nowrap;
+}
+
+.passage-track {
+  display: flex;
+  width: max-content;
+  animation: passage-scroll 14s linear infinite;
+}
+
+.passage-track span {
+  display: inline-block;
+  flex-shrink: 0;
+  padding-right: 80px;
   text-align: center;
+}
+
+@keyframes passage-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passage-track {
+    animation: none;
+  }
 }
 
 .passage2 {
