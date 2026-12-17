@@ -1,5 +1,5 @@
 import { Heart, ShoppingCart, Zap } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 const ProductsCard = ({
     id,
@@ -15,23 +15,28 @@ const ProductsCard = ({
     colors = [],
     sizes = []
 }) => {
-    const navigate = useNavigate();
     const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
-
-    const handleCardClick = () => {
-        // Navigate to details page
-        navigate(`/details/${id}`, { state: { product: { id, name, price, originalPrice, category, image } } });
-    };
+    const detailsState = { product: { id, name, price, originalPrice, category, image } };
 
     return (
-        <div className="product-card" onClick={handleCardClick}>
+        <article className="product-card">
             <div className="product-image-container">
-                <img src={image} alt={name} />
+                <Link
+                    className="product-card-image-link"
+                    to={`/details/${id}`}
+                    state={detailsState}
+                    aria-label={`View ${name} details`}
+                >
+                    <img src={image} alt={name} loading="lazy" decoding="async" />
+                </Link>
                 {discount > 0 && <span className="discount-badge">-{discount}%</span>}
                 <button
                     className={`wishlist-btn-card ${inWishlist ? 'active' : ''}`}
-                    onClick={(e) => { e.stopPropagation(); onToggleWishlist(id); }}
+                    type="button"
+                    onClick={() => onToggleWishlist(id)}
                     title={inWishlist ? "Remove from Wishlist" : "Add to Wishlist"}
+                    aria-label={inWishlist ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+                    aria-pressed={inWishlist}
                 >
                     <Heart size={20} fill={inWishlist ? "currentColor" : "none"} strokeWidth={inWishlist ? 0 : 2} />
                 </button>
@@ -39,7 +44,9 @@ const ProductsCard = ({
 
             <div className="product-info-card">
                 <span className="category-tag">{category}</span>
-                <h3 className="product-title" title={name}>{name}</h3>
+                <h3 className="product-title" title={name}>
+                    <Link to={`/details/${id}`} state={detailsState}>{name}</Link>
+                </h3>
 
                 <div className="price-row">
                     <span className="current-price">${Number(price).toFixed(2)}</span>
@@ -79,21 +86,24 @@ const ProductsCard = ({
                 <div className="card-actions">
                     <button
                         className="action-btn cart-btn"
-                        onClick={(e) => { e.stopPropagation(); onAddToCart({ id, name, price, image }); }}
+                        type="button"
+                        onClick={() => onAddToCart({ id, name, price, image })}
                         title="Add to Cart"
+                        aria-label={`Add ${name} to cart`}
                     >
                         <ShoppingCart size={18} />
                     </button>
                     <button
                         className="action-btn buy-btn"
-                        onClick={(e) => { e.stopPropagation(); onBuyNow({ id, name, price, image }); }}
+                        type="button"
+                        onClick={() => onBuyNow({ id, name, price, image })}
                         title="Buy Now"
                     >
                         Buy Now
                     </button>
                 </div>
             </div>
-        </div>
+        </article>
     );
 }
 

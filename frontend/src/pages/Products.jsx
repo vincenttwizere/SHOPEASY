@@ -6,11 +6,13 @@ import { useAuth } from "../context/AuthContext";
 
 export default function Products({ items: propItems, searchQuery }) {
   const [items, setItems] = useState(propItems || []);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [wishlist, setWishlist] = useState([]);
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [sortOrder, setSortOrder] = useState('');
   const [cartMessage, setCartMessage] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
   const { openAuthModal } = useAuth();
@@ -26,6 +28,7 @@ export default function Products({ items: propItems, searchQuery }) {
     let mounted = true;
     async function load() {
       setLoading(true);
+      setError('');
       try {
         const token = localStorage.getItem('token');
         
@@ -63,14 +66,15 @@ export default function Products({ items: propItems, searchQuery }) {
           }
         }
       } catch (err) {
-        console.error('Failed to load data', err);
+        console.error('Failed to load products', err);
+        if (mounted) setError("We couldn't load products. Check your connection and try again.");
       } finally {
         if (mounted) setLoading(false);
       }
     }
     load();
     return () => { mounted = false; };
-  }, [searchQuery, categoryFilter]);
+  }, [searchQuery, categoryFilter, retryCount]);
 
   const toggleWishlist = async (productId) => {
     const token = localStorage.getItem('token');
@@ -141,8 +145,16 @@ export default function Products({ items: propItems, searchQuery }) {
     // assuming items have id order roughly state, else nothing
   }
 
+  const clearFilters = () => {
+    setCategoryFilter('all');
+    setSortOrder('');
+    if (location.search) navigate('/products', { replace: true });
+  };
+  const hasActiveFilters = Boolean(searchQuery) || categoryFilter !== 'all' || Boolean(sortOrder);
+  const isCatalogPage = location.pathname === '/products';
+
   return (
-    <div className="products-page">
+    <div className={`products-page${isCatalogPage ? ' catalog-page' : ''}`}>
       <div className="products-header">
         <h1>Our Products</h1>
         <p>Browse our collection of quality products</p>
@@ -150,14 +162,22 @@ export default function Products({ items: propItems, searchQuery }) {
       </div>
 
       <div className="products-filters">
-        <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
+        <select
+          aria-label="Filter products by category"
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+        >
           <option value="all">All Categories</option>
           {categories.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
         </select>
 
-        <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+        <select
+          aria-label="Sort products"
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+        >
           <option value="">Sort By</option>
           <option value="priceAsc">Price: Low to High</option>
           <option value="priceDesc">Price: High to Low</option>
@@ -165,11 +185,40 @@ export default function Products({ items: propItems, searchQuery }) {
         </select>
       </div>
 
-      <div className="products-grid">
-        {loading && <p>Loading products...</p>}
-        {!loading && items.length === 0 && <p>No products found{searchQuery && ` matching "${searchQuery}"`}.</p>}
-        {cartMessage && <div className="cart-message">{cartMessage}</div>}
-        {displayed.map((product) => (
+      {cartMessage && <div className="products-alert" role="status">{cartMessage}</div>}
+
+      <div className="products-grid" aria-busy={loading}>
+        {loading && (
+          <div className="products-state products-loading" role="status" aria-live="polite">
+            <span className="products-spinner" aria-hidden="true" />
+            <p>Loading products...</p>
+          </div>
+        )}
+        {!loading && error && (
+          <div className="products-state products-error" role="alert">
+            <h2>Products unavailable</h2>
+            <p>{error}</p>
+            <button type="button" className="products-state-button" onClick={() => setRetryCount(count => count + 1)}>
+              Try again
+            </button>
+          </div>
+        )}
+        {!loading && !error && displayed.length === 0 && (
+          <div className="products-state products-empty">
+            <h2>{items.length === 0 ? 'No products available yet' : 'No products match your filters'}</h2>
+            <p>
+              {items.length === 0
+                ? 'Please check back soon for new products.'
+                : 'Try a different search or clear your filters to see more products.'}
+            </p>
+            {hasActiveFilters && (
+              <button type="button" className="products-state-button" onClick={clearFilters}>
+                Clear filters
+              </button>
+            )}
+          </div>
+        )}
+        {!loading && !error && displayed.map((product) => (
           <ProductsCard
             key={product.id}
             {...product}
