@@ -1,0 +1,451 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap');
+
+.about-us {
+  --about-ink: #1f2937;
+  --about-muted: #596579;
+  --about-brand: #ff6600;
+  --about-action: #a63d00;
+  --about-action-hover: #873200;
+  --about-border: #d7dee5;
+  --about-surface: #fff;
+  --about-tint: #fff8f3;
+  --about-soft: #f5f7fb;
+
+  color: var(--about-ink);
+  background: var(--about-surface);
+  font-family: 'DM Sans', system-ui, 'Segoe UI', sans-serif;
+}
+
+.about-us *,
+.about-us *::before,
+.about-us *::after {
+  box-sizing: border-box;
+}
+
+.about-us h1,
+.about-us h2,
+.about-us h3 {
+  color: var(--about-ink);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-weight: 700;
+}
+
+.about-us p {
+  color: var(--about-muted);
+  line-height: 1.7;
+}
+
+.about-us__container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.about-us__hero {
+  background: var(--about-tint);
+}
+
+.about-us__hero-layout {
+  display: grid;
+  gap: 2rem;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.about-us__hero-copy {
+  align-self: center;
+}
+
+.about-us__eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--about-action);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-us__hero h1 {
+  max-width: 13ch;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 7vw, 3.625rem);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.about-us__intro {
+  max-width: 55ch;
+  margin-bottom: 1.75rem;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+.about-us__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.about-us__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.about-us__button--primary {
+  color: #fff;
+  background: var(--about-action);
+}
+
+.about-us__button--primary:hover {
+  background: var(--about-action-hover);
+}
+
+.about-us__button--secondary {
+  color: var(--about-ink);
+  background: transparent;
+  border-color: var(--about-ink);
+}
+
+.about-us__button--secondary:hover {
+  background: rgb(31 41 55 / 6%);
+}
+
+.about-us__receipt {
+  align-self: center;
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--about-surface);
+  border: 1px solid var(--about-border);
+}
+
+.about-us__receipt h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.about-us__receipt-divider {
+  border-top: 1px dashed #aeb8c7;
+}
+
+.about-us__promise-list {
+  display: grid;
+  gap: 1.125rem;
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-us__promise {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.about-us__check {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.125rem;
+  color: #fff;
+  background: var(--about-action);
+  border-radius: 50%;
+}
+
+.about-us__promise strong,
+.about-us__promise-description {
+  display: block;
+}
+
+.about-us__promise strong {
+  margin-bottom: 0.125rem;
+  font-size: 0.95rem;
+}
+
+.about-us__promise-description {
+  color: var(--about-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.about-us__receipt-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.about-us__receipt-total strong {
+  color: var(--about-action);
+  font-size: 1.125rem;
+}
+
+.about-us__story {
+  background: var(--about-surface);
+}
+
+.about-us__story-layout {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.about-us__story h2,
+.about-us__why h2,
+.about-us__steps-section h2,
+.about-us__faq h2,
+.about-us__cta h2 {
+  margin-bottom: 1.125rem;
+  font-size: clamp(2rem, 4vw, 2.375rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.about-us__story p + p {
+  margin-top: 0.875rem;
+}
+
+.about-us__mission {
+  align-self: stretch;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 4px solid var(--about-brand);
+}
+
+.about-us__mission h2 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+}
+
+.about-us__why,
+.about-us__faq {
+  background: var(--about-soft);
+}
+
+.about-us__why,
+.about-us__steps-section,
+.about-us__faq {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.about-us__why h2,
+.about-us__steps-section h2,
+.about-us__faq h2 {
+  margin-bottom: 1.5rem;
+}
+
+.about-us__benefits,
+.about-us__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-us__benefit {
+  min-width: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--about-border);
+}
+
+.about-us__benefit h3,
+.about-us__step h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.1rem;
+  letter-spacing: -0.015em;
+}
+
+.about-us__benefit p,
+.about-us__step p {
+  font-size: 0.95rem;
+}
+
+.about-us__steps {
+  gap: 1.75rem 1.5rem;
+  counter-reset: about-step;
+}
+
+.about-us__step {
+  min-width: 0;
+}
+
+.about-us__step-number {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  background: var(--about-ink);
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.about-us__faq-container {
+  max-width: 54rem;
+}
+
+.about-us__questions {
+  border-top: 1px solid var(--about-border);
+}
+
+.about-us__question {
+  border-bottom: 1px solid var(--about-border);
+}
+
+.about-us__question summary {
+  min-height: 3.25rem;
+  padding: 0.875rem 0;
+  color: var(--about-ink);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.about-us__question summary::marker {
+  color: var(--about-action);
+}
+
+.about-us__question p {
+  max-width: 68ch;
+  padding: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.about-us__cta {
+  color: #fff;
+  background: var(--about-ink);
+}
+
+.about-us__cta-layout {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.about-us__cta h2 {
+  color: #fff;
+}
+
+.about-us__cta-copy p {
+  max-width: 50ch;
+  margin-bottom: 1.5rem;
+  color: #e5e7eb;
+}
+
+.about-us__button--brand {
+  color: var(--about-ink);
+  background: var(--about-brand);
+}
+
+.about-us__button--brand:hover {
+  background: #ff8533;
+}
+
+.about-us__contact {
+  font-style: normal;
+}
+
+.about-us__contact h3 {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.about-us__contact dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.about-us__contact dt {
+  color: var(--about-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-us__contact dd {
+  margin: 0.125rem 0 0;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.about-us__contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.about-us a:focus-visible,
+.about-us summary:focus-visible {
+  outline: 3px solid var(--about-action);
+  outline-offset: 3px;
+}
+
+.about-us__cta a:focus-visible {
+  outline-color: var(--about-brand);
+}
+
+@media (min-width: 40rem) {
+  .about-us__container {
+    padding-inline: 2rem;
+  }
+
+  .about-us__hero-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(14rem, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .about-us__story-layout,
+  .about-us__cta-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .about-us__benefits,
+  .about-us__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .about-us__hero-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  }
+
+  .about-us__benefits,
+  .about-us__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-us *,
+  .about-us *::before,
+  .about-us *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

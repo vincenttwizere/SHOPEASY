@@ -46,8 +46,8 @@
 }
 
 .passage {
-  background-color: rgb(228, 141, 83);
-  color: white;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #111827;
   overflow: hidden;
   padding: 16px 0;
   white-space: nowrap;
@@ -5290,7 +5290,6 @@ tbody td {
 }
 
 .home-page .passage {
-  background: var(--home-action);
   padding: 12px 0;
 }
 

@@ -105,7 +105,7 @@ function AppContent() {
     <div>
       {/* Show Navbar and Footer only for non-admin routes */}
       {!location.pathname.startsWith('/admin') && (
-        <Navbar onSearch={handleSearch} onAccountClick={() => {}} user={user} onLogout={logout} />
+        <Navbar onSearch={handleSearch} user={user} onLogout={logout} />
       )}
 
       <Routes>

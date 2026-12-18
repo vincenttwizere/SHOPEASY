@@ -4,7 +4,7 @@ import { Heart, LogOut, Search, ShoppingCart, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
-const Navbar = ({ onSearch, user, onAccountClick, onLogout }) => {
+const Navbar = ({ onSearch, user, onLogout }) => {
   const { openAuthModal } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -77,22 +77,6 @@ const Navbar = ({ onSearch, user, onAccountClick, onLogout }) => {
   }, [menuOpen, userDropdownOpen]);
 
   const closeMenu = () => setMenuOpen(false);
-
-  const getInitials = (name) => {
-    const parts = name?.trim().split(/\s+/).filter(Boolean) || [];
-    if (!parts.length) return 'U';
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-  };
-
-  const handleAccountClick = () => {
-    closeMenu();
-    if (user) {
-      onAccountClick?.();
-    } else {
-      openAuthModal();
-    }
-  };
 
   const handleWishlistClick = () => {
     closeMenu();
@@ -214,63 +198,6 @@ const Navbar = ({ onSearch, user, onAccountClick, onLogout }) => {
           </form>
 
           <div className="store-header__actions">
-            {!user ? (
-              <button
-                className="store-action store-action--account"
-                type="button"
-                onClick={handleAccountClick}
-              >
-                <User size={19} aria-hidden="true" />
-                <span>Account</span>
-              </button>
-            ) : (
-              <div className="store-account" ref={userDropdownRef}>
-                <button
-                  className="store-account__toggle"
-                  type="button"
-                  ref={userDropdownButtonRef}
-                  aria-label={`Account menu for ${user.name || 'user'}`}
-                  aria-expanded={userDropdownOpen}
-                  aria-controls="store-account-menu"
-                  onClick={() => setUserDropdownOpen((isOpen) => !isOpen)}
-                >
-                  <span aria-hidden="true">{getInitials(user.name)}</span>
-                </button>
-                {userDropdownOpen && (
-                  <div className="store-account__menu" id="store-account-menu">
-                    <div className="store-account__details">
-                      <span className="store-account__name">{user.name}</span>
-                      <span className="store-account__email">{user.email}</span>
-                    </div>
-                    {user.role === 'admin' && (
-                      <Link
-                        className="store-account__item"
-                        to="/admin"
-                        onClick={() => {
-                          setUserDropdownOpen(false);
-                          closeMenu();
-                        }}
-                      >
-                        Admin Dashboard
-                      </Link>
-                    )}
-                    <button
-                      className="store-account__item store-account__item--logout"
-                      type="button"
-                      onClick={() => {
-                        onLogout?.();
-                        setUserDropdownOpen(false);
-                        closeMenu();
-                      }}
-                    >
-                      <LogOut size={17} aria-hidden="true" />
-                      Logout
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-
             <button
               className="store-action store-action--icon"
               type="button"
@@ -287,6 +214,77 @@ const Navbar = ({ onSearch, user, onAccountClick, onLogout }) => {
             >
               <ShoppingCart size={20} aria-hidden="true" />
             </button>
+            <div className="store-account" ref={userDropdownRef}>
+              <button
+                className="store-account__toggle"
+                type="button"
+                ref={userDropdownButtonRef}
+                aria-label={userDropdownOpen ? 'Close profile menu' : 'Open profile menu'}
+                aria-expanded={userDropdownOpen}
+                aria-controls="store-account-menu"
+                onClick={() => setUserDropdownOpen((isOpen) => !isOpen)}
+              >
+                <User size={20} aria-hidden="true" />
+              </button>
+              {userDropdownOpen && (
+                <div className="store-account__menu" id="store-account-menu">
+                  <div className="store-account__details">
+                    <span className="store-account__label">Profile</span>
+                    {user ? (
+                      <>
+                        <span className="store-account__name">{user.name}</span>
+                        <span className="store-account__email">{user.email}</span>
+                      </>
+                    ) : (
+                      <span className="store-account__email">
+                        Sign in to access your profile.
+                      </span>
+                    )}
+                  </div>
+                  {!user ? (
+                    <button
+                      className="store-account__item"
+                      type="button"
+                      onClick={() => {
+                        setUserDropdownOpen(false);
+                        closeMenu();
+                        openAuthModal();
+                      }}
+                    >
+                      <User size={17} aria-hidden="true" />
+                      Sign in / Register
+                    </button>
+                  ) : (
+                    <>
+                      {user.role === 'admin' && (
+                        <Link
+                          className="store-account__item"
+                          to="/admin"
+                          onClick={() => {
+                            setUserDropdownOpen(false);
+                            closeMenu();
+                          }}
+                        >
+                          Admin Dashboard
+                        </Link>
+                      )}
+                      <button
+                        className="store-account__item store-account__item--logout"
+                        type="button"
+                        onClick={() => {
+                          onLogout?.();
+                          setUserDropdownOpen(false);
+                          closeMenu();
+                        }}
+                      >
+                        <LogOut size={17} aria-hidden="true" />
+                        Logout
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
