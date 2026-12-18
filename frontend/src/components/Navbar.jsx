@@ -1,173 +1,296 @@
-import { useState, useRef, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Search, Menu, X, ShoppingCart, Heart, User, LogOut } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Heart, LogOut, Search, ShoppingCart, User } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import './Navbar.css';
 
 const Navbar = ({ onSearch, user, onAccountClick, onLogout }) => {
   const { openAuthModal } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+  const panelRef = useRef(null);
+  const menuToggleRef = useRef(null);
   const userDropdownRef = useRef(null);
+  const userDropdownButtonRef = useRef(null);
   const navigate = useNavigate();
 
-  // Extract initials from user name
-  const getInitials = (name) => {
-    if (!name) return 'U';
-    const parts = name.trim().split(' ');
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-    return name.substring(0, 2).toUpperCase();
-  };
-
-  // Close dropdown when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (userDropdownRef.current && !userDropdownRef.current.contains(event.target)) {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen && !userDropdownOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+
+      if (userDropdownOpen) {
+        setUserDropdownOpen(false);
+        userDropdownButtonRef.current?.focus();
+      } else if (menuOpen) {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (
+        menuOpen &&
+        !panelRef.current?.contains(event.target) &&
+        !menuToggleRef.current?.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+
+      if (
+        userDropdownOpen &&
+        userDropdownRef.current &&
+        !userDropdownRef.current.contains(event.target)
+      ) {
         setUserDropdownOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    const handleResize = () => {
+      if (window.matchMedia('(min-width: 64rem)').matches) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [menuOpen, userDropdownOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const getInitials = (name) => {
+    const parts = name?.trim().split(/\s+/).filter(Boolean) || [];
+    if (!parts.length) return 'U';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  };
 
   const handleAccountClick = () => {
+    closeMenu();
     if (user) {
-      onAccountClick && onAccountClick();
+      onAccountClick?.();
     } else {
       openAuthModal();
     }
   };
 
   const handleWishlistClick = () => {
+    closeMenu();
     if (!user) {
       openAuthModal();
-    } else {
-      navigate('/wishlist');
+      return;
     }
+    navigate('/wishlist');
   };
 
   const handleCartClick = () => {
+    closeMenu();
     if (!user) {
       openAuthModal();
-    } else {
-      navigate('/cart');
+      return;
     }
+    navigate('/cart');
   };
 
+  const handleSearch = (event) => {
+    event.preventDefault();
+    onSearch?.(query);
+    closeMenu();
+  };
+
+  const linkClassName = ({ isActive }) =>
+    `store-nav__link${isActive ? ' is-active' : ''}`;
+
   return (
-    <div className="navbar">
-      <div className="logo">
-        <h1 onClick={() => navigate("/")} style={{ cursor: "pointer" }}>
-          SHOPEASY
-        </h1>
-        <p>Your one-stop <br /> shopping destination</p>
-      </div>
+    <header className="store-header">
+      <div className="store-header__inner">
+        <Link
+          className="store-header__brand"
+          to="/"
+          aria-label="SHOPEASY home"
+          onClick={closeMenu}
+        >
+          <span className="store-header__wordmark">SHOPEASY</span>
+          <span className="store-header__tagline">
+            Your one-stop shopping destination
+          </span>
+        </Link>
 
-      {/* Hamburger menu (mobile only) */}
-      <div className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
-        {menuOpen ? <X size={28} /> : <Menu size={28} />}
-      </div>
+        <button
+          className="store-nav__toggle"
+          type="button"
+          ref={menuToggleRef}
+          aria-label={menuOpen ? 'Close main menu' : 'Open main menu'}
+          aria-expanded={menuOpen}
+          aria-controls="store-main-navigation"
+          onClick={() => setMenuOpen((isOpen) => !isOpen)}
+        >
+          <span
+            className={`store-nav__toggle-icon${menuOpen ? ' is-open' : ''}`}
+            aria-hidden="true"
+          >
+            <span />
+            <span />
+            <span />
+          </span>
+        </button>
 
-      <div className={`nav-links ${menuOpen ? "active" : ""}`}>
-        <Link to="/">Home</Link>
-        <Link to="/products">Products</Link>
-        <Link to="/categories">Categories</Link>
-        {user && user.role === 'admin' && (
-          <Link to="/admin">Admin</Link>
-        )}
-        <Link to="/about">About Us</Link>
-        <Link to="/contact">Contact</Link>
-      </div>
+        <div
+          className={`store-header__panel${menuOpen ? ' is-open' : ''}`}
+          id="store-main-navigation"
+          ref={panelRef}
+        >
+          <nav className="store-nav" aria-label="Main">
+            <ul className="store-nav__list">
+              <li>
+                <NavLink to="/" end className={linkClassName} onClick={closeMenu}>
+                  Home
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/products" className={linkClassName} onClick={closeMenu}>
+                  Products
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/categories" className={linkClassName} onClick={closeMenu}>
+                  Categories
+                </NavLink>
+              </li>
+              {user?.role === 'admin' && (
+                <li>
+                  <NavLink to="/admin" className={linkClassName} onClick={closeMenu}>
+                    Admin
+                  </NavLink>
+                </li>
+              )}
+              <li>
+                <NavLink to="/about" className={linkClassName} onClick={closeMenu}>
+                  About Us
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact" className={linkClassName} onClick={closeMenu}>
+                  Contact
+                </NavLink>
+              </li>
+            </ul>
+          </nav>
 
-      {/* Desktop Search Bar */}
-      <div className="search-bar">
-        <div className="search-box">
-          <input value={query} onChange={(e) => setQuery(e.target.value)} type="text" placeholder="Search products..." />
-          <button className="btn primary" onClick={() => onSearch && onSearch(query)}> <Search size={18} /> </button>
-        </div>
-
-        <div className="search-actions">
-          {!user ? (
-            <button className="btn" onClick={handleAccountClick} title="Login / Register">
-              <User size={20} style={{ marginRight: 6 }} /> Account
+          <form className="store-search" role="search" onSubmit={handleSearch}>
+            <label className="store-nav__sr-only" htmlFor="store-product-search">
+              Search products
+            </label>
+            <input
+              id="store-product-search"
+              type="search"
+              placeholder="Search products..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <button className="store-search__submit" type="submit" aria-label="Search">
+              <Search size={19} aria-hidden="true" />
             </button>
-          ) : (
-            <div className="user-account-wrapper" ref={userDropdownRef}>
-              <button 
-                className="user-avatar-btn" 
-                onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                title={user.name}
+          </form>
+
+          <div className="store-header__actions">
+            {!user ? (
+              <button
+                className="store-action store-action--account"
+                type="button"
+                onClick={handleAccountClick}
               >
-                <div className="user-avatar">
-                  {getInitials(user.name)}
-                </div>
+                <User size={19} aria-hidden="true" />
+                <span>Account</span>
               </button>
-              
-              {userDropdownOpen && (
-                <div className="user-dropdown-menu">
-                  <div className="user-dropdown-header">
-                    <span className="user-name">{user.name}</span>
-                    <span className="user-email">{user.email}</span>
-                  </div>
-                  <div className="user-dropdown-divider"></div>
-                  {user.role === 'admin' && (
-                    <>
-                      <button 
-                        className="user-dropdown-item"
+            ) : (
+              <div className="store-account" ref={userDropdownRef}>
+                <button
+                  className="store-account__toggle"
+                  type="button"
+                  ref={userDropdownButtonRef}
+                  aria-label={`Account menu for ${user.name || 'user'}`}
+                  aria-expanded={userDropdownOpen}
+                  aria-controls="store-account-menu"
+                  onClick={() => setUserDropdownOpen((isOpen) => !isOpen)}
+                >
+                  <span aria-hidden="true">{getInitials(user.name)}</span>
+                </button>
+                {userDropdownOpen && (
+                  <div className="store-account__menu" id="store-account-menu">
+                    <div className="store-account__details">
+                      <span className="store-account__name">{user.name}</span>
+                      <span className="store-account__email">{user.email}</span>
+                    </div>
+                    {user.role === 'admin' && (
+                      <Link
+                        className="store-account__item"
+                        to="/admin"
                         onClick={() => {
-                          navigate('/admin');
                           setUserDropdownOpen(false);
+                          closeMenu();
                         }}
                       >
                         Admin Dashboard
-                      </button>
-                      <div className="user-dropdown-divider"></div>
-                    </>
-                  )}
-                  <button 
-                    className="user-dropdown-item logout-item"
-                    onClick={() => {
-                      onLogout && onLogout();
-                      setUserDropdownOpen(false);
-                    }}
-                  >
-                    <LogOut size={16} />
-                    Logout
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+                      </Link>
+                    )}
+                    <button
+                      className="store-account__item store-account__item--logout"
+                      type="button"
+                      onClick={() => {
+                        onLogout?.();
+                        setUserDropdownOpen(false);
+                        closeMenu();
+                      }}
+                    >
+                      <LogOut size={17} aria-hidden="true" />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
 
-          <button className="btn icon-only" onClick={handleWishlistClick} title="Wishlist">
-            <Heart size={20} />
-          </button>
-
-          <button className="btn icon-only" onClick={handleCartClick} title="Cart">
-            <ShoppingCart size={20} />
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Search Icon */}
-      <div className="mobile-search-icon" onClick={() => setSearchOpen(!searchOpen)}>
-        <Search size={24} color="#fff" />
-      </div>
-
-      {/* Mobile Search Bar */}
-      {searchOpen && (
-        <div className="mobile-search-bar active">
-          <div className="search-box">
-            <input value={query} onChange={(e) => setQuery(e.target.value)} type="text" placeholder="Search products..." />
-            <button className="btn primary" onClick={() => onSearch && onSearch(query)}>Search</button>
+            <button
+              className="store-action store-action--icon"
+              type="button"
+              aria-label="Wishlist"
+              onClick={handleWishlistClick}
+            >
+              <Heart size={20} aria-hidden="true" />
+            </button>
+            <button
+              className="store-action store-action--icon"
+              type="button"
+              aria-label="Shopping cart"
+              onClick={handleCartClick}
+            >
+              <ShoppingCart size={20} aria-hidden="true" />
+            </button>
           </div>
         </div>
-      )}
-    </div>
+      </div>
+    </header>
   );
 };
 
