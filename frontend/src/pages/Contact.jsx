@@ -228,6 +228,7 @@ const Contact = ({ submitMessage = submitContactMessage } = {}) => {
                     autoComplete="name"
                     id="contact-name"
                     name="name"
+                    placeholder="Alex Johnson"
                     ref={nameInputRef}
                     type="text"
                     value={form.name}
@@ -254,6 +255,7 @@ const Contact = ({ submitMessage = submitContactMessage } = {}) => {
                     autoComplete="email"
                     id="contact-email"
                     name="email"
+                    placeholder="you@example.com"
                     ref={emailInputRef}
                     type="email"
                     value={form.email}

@@ -102,6 +102,19 @@
   line-height: 1.15;
 }
 
+.contact-us__form-section {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  background: #fff;
+  border: 1px solid var(--contact-border);
+  border-radius: 0.75rem;
+}
+
+.contact-us__form-section > h2 {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--contact-border);
+}
+
 .contact-us__form {
   display: grid;
   gap: 1.125rem;
@@ -123,19 +136,45 @@
 .contact-us__field select,
 .contact-us__field textarea {
   width: 100%;
-  min-height: 3rem;
-  padding: 0.75rem 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.8125rem 1rem;
   color: var(--contact-ink);
   font: inherit;
   font-size: 1rem;
   line-height: 1.5;
-  background: #fff;
+  background: var(--contact-soft);
   border: 1px solid var(--contact-input-border);
-  border-radius: 0.25rem;
+  border-radius: 0.5rem;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.contact-us__field input:hover,
+.contact-us__field select:hover,
+.contact-us__field textarea:hover {
+  background: #fff;
+  border-color: #8998b3;
+}
+
+.contact-us__field select {
+  padding-right: 3rem;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--contact-ink) 50%),
+    linear-gradient(135deg, var(--contact-ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.25rem) calc(50% - 0.125rem),
+    calc(100% - 0.95rem) calc(50% - 0.125rem);
+  background-size:
+    0.3rem 0.3rem,
+    0.3rem 0.3rem;
+  background-repeat: no-repeat;
 }
 
 .contact-us__field textarea {
-  min-height: 8.75rem;
+  min-height: 9.5rem;
   resize: vertical;
 }
 
@@ -165,9 +204,10 @@
   align-items: center;
   justify-content: center;
   justify-self: start;
-  min-width: 8.5rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.5rem;
+  width: 100%;
+  min-width: 10.5rem;
+  min-height: 3.25rem;
+  padding: 0.8125rem 1.75rem;
   color: #fff;
   font: inherit;
   font-size: 0.95rem;
@@ -177,10 +217,17 @@
   border: 1px solid transparent;
   border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 0.375rem 1.25rem rgb(166 61 0 / 16%);
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .contact-us__button:hover:not(:disabled) {
   background: var(--contact-brand-hover);
+  box-shadow: 0 0.5rem 1.5rem rgb(166 61 0 / 22%);
+  transform: translateY(-1px);
 }
 
 .contact-us__button:disabled {
@@ -197,7 +244,15 @@
 }
 
 .contact-us__success {
-  padding-block: 0.25rem;
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: var(--contact-tint);
+  border: 1px solid var(--contact-border);
+  border-radius: 0.75rem;
 }
 
 .contact-us__success h3 {
@@ -292,11 +347,30 @@
 .contact-us select:focus-visible,
 .contact-us textarea:focus-visible {
   border-color: var(--contact-brand);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(166 61 0 / 10%);
 }
 
 @media (min-width: 40rem) {
   .contact-us__container {
     padding-inline: 2rem;
+  }
+
+  .contact-us__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-us__form > .contact-us__field:nth-child(3),
+  .contact-us__form > .contact-us__field:nth-child(4),
+  .contact-us__honeypot,
+  .contact-us__submit-error,
+  .contact-us__button {
+    grid-column: 1 / -1;
+  }
+
+  .contact-us__button {
+    width: auto;
+    justify-self: start;
   }
 }
 
